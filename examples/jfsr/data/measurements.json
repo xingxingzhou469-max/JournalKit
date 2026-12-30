@@ -1,0 +1,188 @@
+{
+  "style_method": "2025–2026 年开放全文便利样本。沿用 2026-12-09 的正文词数记录，仅复算逐篇合计和分布，未对原文重新分词。",
+  "visual_method": "原抽样在 2024–2026 各取 4 篇实证开放论文。编号计数，多面板合计一项，刊内附录单列，不含线上补充材料。",
+  "style": [
+    {
+      "doi": "10.1007/s10693-026-00478-0",
+      "url": "https://link.springer.com/article/10.1007/s10693-026-00478-0",
+      "version": "Springer HTML · 2026-12-09",
+      "body_words": 10909
+    },
+    {
+      "doi": "10.1007/s10693-026-00469-1",
+      "url": "https://link.springer.com/article/10.1007/s10693-026-00469-1",
+      "version": "Springer HTML · 2026-12-09",
+      "body_words": 9778
+    },
+    {
+      "doi": "10.1007/s10693-026-00464-6",
+      "url": "https://link.springer.com/article/10.1007/s10693-026-00464-6",
+      "version": "Springer HTML · 2026-12-09",
+      "body_words": 9947
+    },
+    {
+      "doi": "10.1007/s10693-025-00460-2",
+      "url": "https://link.springer.com/article/10.1007/s10693-025-00460-2",
+      "version": "Springer HTML · 2026-12-09",
+      "body_words": 10338
+    },
+    {
+      "doi": "10.1007/s10693-025-00456-y",
+      "url": "https://link.springer.com/article/10.1007/s10693-025-00456-y",
+      "version": "Springer HTML · 2026-12-09",
+      "body_words": 5205
+    },
+    {
+      "doi": "10.1007/s10693-025-00457-x",
+      "url": "https://link.springer.com/article/10.1007/s10693-025-00457-x",
+      "version": "Springer HTML · 2026-12-09",
+      "body_words": 7315
+    },
+    {
+      "doi": "10.1007/s10693-025-00453-1",
+      "url": "https://link.springer.com/article/10.1007/s10693-025-00453-1",
+      "version": "Springer HTML · 2026-12-09",
+      "body_words": 7468
+    },
+    {
+      "doi": "10.1007/s10693-025-00451-3",
+      "url": "https://link.springer.com/article/10.1007/s10693-025-00451-3",
+      "version": "Springer HTML · 2026-12-09",
+      "body_words": 8691
+    },
+    {
+      "doi": "10.1007/s10693-025-00454-0",
+      "url": "https://link.springer.com/article/10.1007/s10693-025-00454-0",
+      "version": "Springer HTML · 2026-12-09",
+      "body_words": 8559
+    },
+    {
+      "doi": "10.1007/s10693-025-00449-x",
+      "url": "https://link.springer.com/article/10.1007/s10693-025-00449-x",
+      "version": "Springer HTML · 2026-12-09",
+      "body_words": 11055
+    },
+    {
+      "doi": "10.1007/s10693-025-00450-4",
+      "url": "https://link.springer.com/article/10.1007/s10693-025-00450-4",
+      "version": "Springer HTML · 2026-12-09",
+      "body_words": 9271
+    },
+    {
+      "doi": "10.1007/s10693-025-00445-1",
+      "url": "https://link.springer.com/article/10.1007/s10693-025-00445-1",
+      "version": "Springer HTML · 2026-12-09",
+      "body_words": 11419
+    }
+  ],
+  "visual": [
+    {
+      "doi": "10.1007/s10693-024-00439-5",
+      "url": "https://link.springer.com/article/10.1007/s10693-024-00439-5",
+      "version": "Springer HTML · 2026-12-09",
+      "tables": 9,
+      "figures": 3,
+      "appendix_tables": 0,
+      "appendix_figures": 0
+    },
+    {
+      "doi": "10.1007/s10693-024-00436-8",
+      "url": "https://link.springer.com/article/10.1007/s10693-024-00436-8",
+      "version": "Springer HTML · 2026-12-09",
+      "tables": 11,
+      "figures": 0,
+      "appendix_tables": 1,
+      "appendix_figures": 0
+    },
+    {
+      "doi": "10.1007/s10693-024-00433-x",
+      "url": "https://link.springer.com/article/10.1007/s10693-024-00433-x",
+      "version": "Springer HTML · 2026-12-09",
+      "tables": 10,
+      "figures": 2,
+      "appendix_tables": 1,
+      "appendix_figures": 0
+    },
+    {
+      "doi": "10.1007/s10693-024-00431-z",
+      "url": "https://link.springer.com/article/10.1007/s10693-024-00431-z",
+      "version": "Springer HTML · 2026-12-09",
+      "tables": 15,
+      "figures": 1,
+      "appendix_tables": 0,
+      "appendix_figures": 0
+    },
+    {
+      "doi": "10.1007/s10693-025-00456-y",
+      "url": "https://link.springer.com/article/10.1007/s10693-025-00456-y",
+      "version": "Springer HTML · 2026-12-09",
+      "tables": 3,
+      "figures": 0,
+      "appendix_tables": 2,
+      "appendix_figures": 1
+    },
+    {
+      "doi": "10.1007/s10693-025-00457-x",
+      "url": "https://link.springer.com/article/10.1007/s10693-025-00457-x",
+      "version": "Springer HTML · 2026-12-09",
+      "tables": 8,
+      "figures": 2,
+      "appendix_tables": 1,
+      "appendix_figures": 3
+    },
+    {
+      "doi": "10.1007/s10693-025-00453-1",
+      "url": "https://link.springer.com/article/10.1007/s10693-025-00453-1",
+      "version": "Springer HTML · 2026-12-09",
+      "tables": 7,
+      "figures": 4,
+      "appendix_tables": 1,
+      "appendix_figures": 0
+    },
+    {
+      "doi": "10.1007/s10693-025-00451-3",
+      "url": "https://link.springer.com/article/10.1007/s10693-025-00451-3",
+      "version": "Springer HTML · 2026-12-09",
+      "tables": 9,
+      "figures": 0,
+      "appendix_tables": 2,
+      "appendix_figures": 0
+    },
+    {
+      "doi": "10.1007/s10693-026-00478-0",
+      "url": "https://link.springer.com/article/10.1007/s10693-026-00478-0",
+      "version": "Springer HTML · 2026-12-09",
+      "tables": 11,
+      "figures": 1,
+      "appendix_tables": 2,
+      "appendix_figures": 0
+    },
+    {
+      "doi": "10.1007/s10693-026-00469-1",
+      "url": "https://link.springer.com/article/10.1007/s10693-026-00469-1",
+      "version": "Springer HTML · 2026-12-09",
+      "tables": 5,
+      "figures": 1,
+      "appendix_tables": 0,
+      "appendix_figures": 0
+    },
+    {
+      "doi": "10.1007/s10693-026-00464-6",
+      "url": "https://link.springer.com/article/10.1007/s10693-026-00464-6",
+      "version": "Springer HTML · 2026-12-09",
+      "tables": 6,
+      "figures": 2,
+      "appendix_tables": 3,
+      "appendix_figures": 0
+    },
+    {
+      "doi": "10.1007/s10693-025-00460-2",
+      "url": "https://link.springer.com/article/10.1007/s10693-025-00460-2",
+      "version": "Springer HTML · 2026-12-09",
+      "tables": 11,
+      "figures": 0,
+      "appendix_tables": 8,
+      "appendix_figures": 4
+    }
+  ]
+}

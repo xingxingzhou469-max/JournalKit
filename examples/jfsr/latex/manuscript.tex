@@ -1,0 +1,58 @@
+% Demonstration only. Replace every fictional detail before use.
+% Change \publisherfalse to \publishertrue only after obtaining the two
+% publisher files described in BUILD.md. Both modes use the same body.
+\newif\ifpublisher
+\publisherfalse
+\ifpublisher
+  \documentclass[pdflatex,sn-basic]{sn-jnl}
+\else
+  \documentclass[11pt]{article}
+  \usepackage[authoryear]{natbib}
+  \usepackage[margin=1in]{geometry}
+  \usepackage{hyperref}
+\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{xurl}
+\hypersetup{hidelinks,pdfauthor={},pdftitle={Illustrative Deposit Pricing Study}}
+\newcommand{\demoabstract}{When banks raise what they pay depositors, do small businesses face a tighter supply of credit? We outline a design that links quarterly deposit costs to loan growth at the bank level. A decline in lending could reflect a change in borrowers' demand for funds, a change in banks' willingness to lend, or both. We therefore begin with a descriptive comparison within banks over time and explain what additional information would help distinguish these mechanisms. A second comparison would track firms that borrow from several banks in the same quarter, allowing us to hold common borrower conditions fixed. This restriction has a cost: firms that rely on a single bank may be the ones most exposed to a contraction in credit. We discuss how to characterize these excluded borrowers and why the estimates would have limited scope for extrapolation. This is a fictional research design. All numerical entries illustrate reporting conventions only.}
+\begin{document}
+\title{Deposit Pricing and Small Business Credit: A Fictional Research Design}
+\ifpublisher
+\abstract{\demoabstract}
+\keywords{Bank lending, Deposit pricing, Small businesses, Credit supply}
+\maketitle
+\else
+\author{}
+\date{}
+\maketitle
+\begin{abstract}
+\demoabstract
+\end{abstract}
+\noindent\textbf{Keywords:} Bank lending, Deposit pricing, Small businesses, Credit supply
+\fi
+
+\section{Introduction}
+Banks' funding conditions may affect their provision of financial services. Research on deposit market power provides a useful starting point for thinking about funding costs \citep{drechsler2017}, while \citet{zheng2025} study the relationship between retail and wholesale funding. This fictional example asks how a change in deposit pricing could be related to small business loan growth. It is a writing and typesetting demonstration, not a completed study.
+
+\section{Data and Research Design}
+Imagine a panel of banks observed over several quarters. Let $y_{it}$ denote a bank's quarterly small business loan growth, and let $x_{it}$ denote its deposit cost. A descriptive specification is
+\begin{equation}\label{eq:model}
+ y_{it}=\alpha_i+\lambda_t+\beta x_{it}+\gamma'Z_{it}+\varepsilon_{it},
+\end{equation}
+where $\alpha_i$ and $\lambda_t$ represent bank and quarter effects, and $Z_{it}$ contains prespecified controls. This equation alone does not identify a causal effect: borrower demand, selection, and simultaneous balance-sheet adjustment can influence both variables. An actual study must define sources, units, sample selection and missing-data treatment, and justify its identifying assumptions.
+
+\section{Illustrative Table and Interpretation}
+In the fictional example in Table~\ref{tab:example}, a one-percentage-point increase in deposit cost corresponds to a decline of eight basis points in loan growth. The units matter: the coefficient describes a difference in growth rates, not a percentage decline in outstanding credit. No model has been estimated.
+\input{tables_snippet.tex}
+
+\section{Limitations and Conclusion}
+The proposed within-firm comparison requires loan-level records. Even then, changes in collateral or credit lines specific to a lender can move with deposit costs. Before extending any findings to single-bank borrowers, compare the two groups by firm size, age and prior reliance on credit. The bank-level association alone cannot support a policy recommendation.
+
+\ifpublisher\clearpage\else
+\bibliographystyle{plainnat}
+\fi
+\bibliography{references}
+\end{document}

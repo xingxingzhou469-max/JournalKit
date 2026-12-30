@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JournalKit · 课题组使用手册</title>
+<style>
+:root{color-scheme:light;--paper:#f8f7f2;--ink:#152f34;--green:#006452;--line:#d7dcd4;--faint:#50646a;--rust:#954923}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:1080px;margin:auto;padding:0 40px}
+header,footer,.actions,.brand,.nav{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header{padding:23px 0;border-bottom:1px solid var(--line)}
+.brand{font:bold 26px Georgia,serif;letter-spacing:-.7px;gap:11px}
+.mark{width:29px;height:32px;color:var(--green)}
+.nav{gap:25px;font-size:14px} a{color:var(--green);text-underline-offset:4px}
+.nav a{text-decoration:none} a:hover,.nav a:hover{text-decoration:underline}
+.intro{display:grid;grid-template-columns:1.65fr 1fr;gap:50px;align-items:center;padding:48px 0 42px}
+.kicker,.eyebrow{font:600 12px/1.6 ui-monospace,Menlo,monospace;letter-spacing:1.4px;color:var(--rust)}
+h1,h2,h3,p{margin:0}h1{font-family:Georgia,"Songti SC",STSong,serif;letter-spacing:-1.2px;font-size:clamp(34px,4vw,46px);line-height:1.33;margin:13px 0 14px}
+p{color:var(--faint)}
+.case{border-left:2px solid var(--green);padding:4px 0 4px 26px}
+.eyebrow{color:var(--green)}
+.case h2{font:600 23px/1.25 Georgia,serif;margin:7px 0}
+.case p{font-size:14px}.case .links{margin-top:12px;display:flex;gap:20px;font-size:14px;font-weight:600}
+.work{background:white;border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 5px 18px #18353006}
+.tabs{display:flex;gap:25px;align-items:stretch;border-bottom:1px solid var(--line);padding:0 29px}
+button,textarea,input,select{font:inherit;color:inherit}
+button{cursor:pointer}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #d18744;outline-offset:2px}
+.tabs button{background:none;color:var(--faint);padding:17px 0 14px;font-weight:600;border:none;border-bottom:3px solid transparent}
+.tabs button[aria-pressed=true]{color:var(--green);border-color:var(--green)}
+.panel{padding:24px 30px 25px}label{font-weight:600;font-size:14px}
+#form{display:grid;grid-template-columns:1.8fr 1fr;gap:20px;margin-bottom:16px}
+input,select{padding:9px 12px;width:100%;border:1px solid #c7d2ce;border-radius:6px;font-weight:400;background:#fff;margin-top:6px;font-size:15px}
+textarea{width:100%;display:block;background:#f1f6f3;line-height:1.85;font-size:15px;padding:15px 19px;border:1px solid transparent;resize:vertical;border-radius:7px}
+textarea:focus,input:focus,select:focus{outline:2px solid var(--green)}
+.actions{margin-top:18px;font-size:14px}.copy{background:var(--green);color:white;padding:10px 21px;border-radius:6px;border:0;flex:none;font-weight:600}.copy:hover{background:#15483d}
+[hidden]{display:none!important}
+details{border-bottom:1px solid var(--line);padding:18px 0}
+summary{cursor:pointer;font-weight:600}summary::marker{color:var(--green)}
+details p,.detail{margin:8px 0 0 18px;font-size:15px;color:var(--faint)}
+code{font: .92em ui-monospace,Menlo,monospace;overflow-wrap:anywhere;color:var(--ink);background:#e9eee9;padding:2px 4px}
+footer{padding:26px 0 30px;font-size:13px;color:var(--faint)}
+#help{margin-top:15px}
+@media(max-width:760px){
+.wrap{padding:0 20px}header{padding:16px 0}.nav{gap:13px;font-size:13px}.intro{display:block;padding:27px 0}.case{padding:0 0 0 15px;margin-top:24px}.case h2{font-size:20px}.tabs{justify-content:space-between;padding:0 16px;gap:4px;font-size:14px}.panel{padding:16px}#form{grid-template-columns:1fr;gap:10px}.actions,footer{flex-wrap:wrap;gap:12px}.actions button{width:100%}.brand{font-size:22px;gap:6px}.mark{width:23px}.nav a:first-child{display:none}textarea{padding:12px}.intro p{font-size:15px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="brand"><svg aria-hidden="true" class="mark" viewBox="0 0 32 36" fill="none"><path d="M2 2h20l8 8v24H2z" stroke="currentColor" stroke-width="2"/><path d="M21 2v9h9M8 12h7m-7 6h15M8 24h15M8 29h9" stroke="currentColor" stroke-width="2"/></svg>JournalKit</div>
+<nav class="nav"><a href="examples/jfsr/guide.html">完整案例</a><a href="#install">安装方法</a><a href="#questions">常见问题</a></nav>
+</header>
+<main>
+<section class="intro">
+<div><div class="kicker">RESEARCH GROUP EDITION　 /　 V1.0</div>
+<h1>从目标期刊开始写论文</h1>
+<p>先看期刊的明文要求，再从同刊论文中找写作参考。<br>你可以直接阅读案例，也可以给自己的期刊生成一套模板。</p></div>
+<aside class="case"><div class="eyebrow">JFSR　/　示范期刊</div>
+<h2>Journal of Financial<br>Services Research</h2>
+<p>100 篇研究论文 · 12 篇正文样本</p>
+<div class="links"><a href="examples/jfsr/guide.html">阅读中文案例 →</a><a href="examples/jfsr/latex/build/manuscript.pdf">预览英文 PDF ↗</a></div></aside>
+</section>
+<section class="work" aria-label="提示词生成器">
+<div class="tabs" role="group" aria-label="选择任务">
+<button aria-pressed="true" data-key="demo">先试样例</button>
+<button aria-pressed="false" data-key="brief">快速查刊</button>
+<button aria-pressed="false" data-key="kit">生成投稿模板</button>
+</div>
+<div class="panel">
+<div id="form" hidden><label>期刊全名或 ISSN<input id="journal" value="Journal of Financial Services Research" maxlength="160"></label>
+<label>稿件类型<select id="article"><option>原创研究论文</option><option>综述论文</option><option>研究简报</option><option>理论论文</option></select></label></div>
+<textarea readonly aria-label="可复制的提示词" id="prompt" rows="3">请读取 skills/journal-kit/SKILL.md 和它需要的相对路径文件。只读核验 examples/jfsr，告诉我哪些统计可以复算，哪些事项应在投稿前确认。请结合示范稿解释，怎样避免混淆百分点与基点。不要改文件，不要联网。</textarea>
+<div class="actions"><p id="tip">用 Codex 或 Claude Code 打开解压后的整个文件夹，再粘贴这段话。</p>
+<button id="copy" class="copy" aria-live="polite">复制提示词</button></div>
+</div>
+</section>
+<section id="help">
+<details id="install"><summary>怎样放进自己的论文项目？</summary>
+<p>上面的提示词在解压目录使用，免安装。长期使用时，将 <code>skills/journal-kit</code> 整个文件夹复制到论文项目的 <code>.agents/skills/</code>（Codex）或 <code>.claude/skills/</code>（Claude Code）。在论文项目重开会话，分别用 <code>$journal-kit</code> 或 <code>/journal-kit</code> 替代提示词第一句。示例留在解压目录内。</p>
+<p>也可以在解压目录打开终端，运行 <code>python3 install.py codex --project "论文项目路径"</code>。Claude Code 把 codex 换成 claude，Windows 可把 python3 换成 py -3。<a href="docs/quickstart.md">完整步骤</a></p></details>
+<details id="questions"><summary>需要安装 Python、LaTeX 或者申请密钥吗？</summary>
+<p>阅读和复制提示词均可离线进行，不需要密钥。数据脚本需要 Python 3.9 及以上。在线查刊需要可访问公开来源的助手，复编 PDF 才需要 TeX 和 Poppler。用 Word 写作时可以直接参考<a href="examples/jfsr/guide.html#writing">摘要结构</a>和<a href="examples/jfsr/guide.html#letter">投稿信</a>。</p>
+<p>页面只在本地生成文字，不会联系 AI 或上传论文。把文字发给外部助手前，请核对资料授权。<a href="docs/FAQ.md">更多问题</a></p></details>
+<details><summary>哪些内容可以直接借用？</summary><p>可以复用结构、表格和核对流程。示范稿为虚构设计，不能沿用结果或身份信息。样本统计不能当作官方门槛，投稿前请核对<a href="examples/jfsr/guide.html#rules">证据与待核事项</a>。</p></details>
+</section>
+</main>
+<footer><span>JournalKit　·　Xingxing Zhou　·　2026.12</span><span>课题组内部试用　 /　 <a href="NOTICE.md">署名说明</a></span></footer>
+</div>
+<script>
+const el=id=>document.getElementById(id), area=el('prompt'), demo=area.value, copy=el('copy');
+let mode='demo',reset;
+function size(){area.style.height='auto';area.style.height=(area.scrollHeight+4)+'px'}
+function update(){
+ const name=el('journal').value.trim()||'［填写目标期刊名］';
+ const target='请读取 skills/journal-kit/SKILL.md 和它需要的相对路径文件。目标期刊为「'+name+'」，稿型为'+el('article').value+'，准备初投。';
+ el('form').hidden=mode==='demo';
+ area.value=mode==='demo'?demo:target+(mode==='brief'?'请仅查期刊官网与作者指南，核对研究范围、摘要、匿名方式、图表和声明要求。每项保留原始链接与核对日期。缺失项给出具体核对入口，不猜测。暂不生成文件。':'请调研近三年同类论文，按 DOI 筛选并记录来源，区分官方说明、样本观察、写作建议和待核事项。在新目录生成中文指南、目标刊语言的可编辑 LaTeX 稿件、投稿信、返修信和清单。复算数据、独立复编并逐页检查，说明未完成项。只用公开资料，不上传稿件、不提交论文。');
+ copy.textContent='复制提示词';size();
+}
+document.querySelectorAll('[data-key]').forEach(b=>b.onclick=()=>{mode=b.dataset.key;document.querySelectorAll('[data-key]').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));update()});
+el('journal').oninput=el('article').onchange=update;
+copy.onclick=async()=>{clearTimeout(reset);try{await navigator.clipboard.writeText(area.value);copy.textContent='已复制 ✓'}catch(e){area.focus();area.select();copy.textContent='已选中，请手动复制'}reset=setTimeout(()=>copy.textContent='复制提示词',3400)};
+function reveal(){const target=el(location.hash.slice(1));if(target&&target.tagName==='DETAILS'){target.open=true;target.scrollIntoView()}}
+addEventListener('hashchange',reveal);addEventListener('resize',size);reveal();update();
+</script>
+</body>
+</html>

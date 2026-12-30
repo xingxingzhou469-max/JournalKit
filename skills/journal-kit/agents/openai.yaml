@@ -1,0 +1,4 @@
+interface:
+  display_name: "JournalKit · 期刊调研与投稿模板"
+  short_description: "从期刊指南与已发表论文提炼写作、图表和投稿要求，生成可复核的模板"
+  default_prompt: "使用 $journal-kit 为目标期刊制作投稿套件，区分官方要求、样本观察、写作建议和待核事项。"

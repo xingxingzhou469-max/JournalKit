@@ -1,0 +1,17 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+.agents/
+.claude/
+dist/
+work/
+output/
+templates/
+!examples/*/templates/
+*.aux
+*.log
+*.bbl
+*.blg
+*.out
+.env*

@@ -1,0 +1,583 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>JournalKit · JFSR 案例手册</title>
+<style>
+*{box-sizing:border-box}html{scroll-padding-top:22px}
+body{background:#faf9f5;color:#152f34;margin:0;font:16px/1.85 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+.layout{max-width:1170px;margin:auto;display:grid;grid-template-columns:232px minmax(0,1fr);gap:42px;padding:0 34px}
+nav{position:sticky;top:0;align-self:start;padding-top:42px;max-height:100vh;overflow:auto}
+a{color:#006452;text-underline-offset:4px;overflow-wrap:anywhere}
+nav a{display:block;padding:6px 5px;text-decoration:none;font-size:14px}
+nav a:hover{background:#e6ede9}nav span,.label{font:600 12px/1.6 ui-monospace,Menlo,monospace;letter-spacing:1px;color:#94502f}
+nav span{margin-right:14px}.home{font:bold 23px Georgia,serif;color:#152f34;padding:0 0 20px}
+main{min-width:0;padding-bottom:100px}
+section{padding:38px 0 30px;border-bottom:1px solid #cbd4d2;overflow-wrap:anywhere}
+h1{font:700 32px/1.4 Georgia,"Songti SC",STSong,serif;margin:8px 0 20px}h2{font-size:21px;margin:30px 0 9px;line-height:1.45}p{margin:12px 0}
+.table{overflow-x:auto;border:1px solid #d9ddd7;border-radius:6px;margin:20px 0}
+table{border-collapse:collapse;background:#fff;width:100%;font-size:14px;line-height:1.65}
+th,td{padding:11px 14px;vertical-align:top;text-align:left;border-bottom:1px solid #e6e9e5;min-width:72px}
+th{background:#eaf0ea}td:first-child{min-width:92px}tr:last-child td{border:none}
+#rules th:last-child{min-width:116px}#rules td:nth-child(2){width:24%}#scope td:nth-child(2){width:33%}
+#numbers td:first-child{min-width:125px}#numbers tr:nth-child(2n){background:#f7f8f5}
+pre,code{font:14px/1.7 ui-monospace,Menlo,monospace;background:#e9eee9;border-radius:4px}
+code{padding:1px 3px}pre{padding:16px;overflow:auto}ul,ol{padding-left:23px}li{padding:3px 0}
+blockquote{border-left:2px solid #006452;margin:0;padding:0 20px;color:#50646a}
+#check ul{list-style:none;padding-left:0}input[type=checkbox]{accent-color:#006452}#check label{cursor:pointer}
+.back{display:inline-block;margin-top:25px}
+@media(max-width:780px){.layout{display:block;padding:0 20px}nav{position:static;padding:20px 0 12px;border-bottom:1px solid #d7dcd4;display:grid;grid-template-columns:1fr 1fr}nav span{margin-right:6px}nav a{font-size:13px}.home{grid-column:1/-1}h1{font-size:25px;text-wrap:balance}section{padding:24px 0}.table{font-size:13px}th,td{padding:8px;min-width:94px}td:first-child{min-width:82px}}
+@media(max-width:650px){
+.table{overflow:visible;border:none}
+table,tbody,tr,td{display:block;width:100%!important;min-width:0!important}
+thead{display:none}tr{border:1px solid #d7dcd4;border-radius:6px;margin-bottom:14px}
+td{display:grid;grid-template-columns:86px minmax(0,1fr);gap:4px 8px;padding:9px 11px;text-align:left!important}
+td:before{content:attr(data-name);grid-row:1 / span 12;color:#50646a;font-weight:600;font-size:12px}
+#start td,#rules td,#figures td,#scope td,#writing td{display:block}
+#start td:before,#rules td:before,#figures td:before,#scope td:before,#writing td:before{display:block}
+}
+@media print{nav,.back{display:none}.layout{display:block;padding:0}body{font-size:11pt;background:white}section{break-before:page;border:none;padding-top:0}section:first-child{break-before:auto}table{font-size:9pt}td,th{min-width:0!important;padding:5px}tr{break-inside:avoid}pre{white-space:pre-wrap}h1,h2{break-after:avoid}}
+</style></head><body><div class="layout"><nav><a class="home" href="../../开始使用.html">← JournalKit</a><a href="#start"><span>01</span>阅读路线</a><a href="#scope"><span>02</span>选题与代表论文</a><a href="#numbers"><span>03</span>逐篇统计</a><a href="#writing"><span>04</span>摘要与写法</a><a href="#figures"><span>05</span>图表与量级</a><a href="#rules"><span>06</span>证据与待核事项</a><a href="#check"><span>07</span>投稿检查单</a><a href="#letter"><span>08</span>投稿信</a><a href="#reply"><span>09</span>逐条回复信</a><a href="#build"><span>10</span>编译指南</a></nav><main><section id="start"><div class="label">JFSR　/　阅读路线</div><h1>JFSR · 从选题到投稿</h1>
+<p><strong>Journal of Financial Services Research</strong>　研究论文 · 课题组教学示例 · Xingxing Zhou</p>
+<p>如果你手上有一篇研究银行融资成本的论文，可以从下面的例子判断下一步该补什么材料。案例使用真实书目，示范稿中的研究设计和数字为虚构。公开投稿指南在本次核对时未列完整细则，正式提交前要确认<a href="#rules">待核事项</a>。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>你现在想做什么</th>
+<th>从这里开始</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-name="你现在想做什么">看一份编译后的论文和表格</td>
+<td data-name="从这里开始"><a href="latex/build/manuscript.pdf">主稿 PDF</a> · <a href="latex/build/title_page.pdf">作者页 PDF</a></td>
+</tr>
+<tr>
+<td data-name="你现在想做什么">判断问题是否在期刊范围</td>
+<td data-name="从这里开始"><a href="#scope">期刊与选题</a> · <a href="#numbers">统计结果</a></td>
+</tr>
+<tr>
+<td data-name="你现在想做什么">组织摘要、引言和结论</td>
+<td data-name="从这里开始"><a href="#writing">写作示例</a></td>
+</tr>
+<tr>
+<td data-name="你现在想做什么">决定把什么放进表格或附录</td>
+<td data-name="从这里开始"><a href="#figures">图表指南</a> · <a href="latex/tables_snippet.tex">表格源码</a></td>
+</tr>
+<tr>
+<td data-name="你现在想做什么">用自己的工作替换示范</td>
+<td data-name="从这里开始"><a href="latex/manuscript.tex">英文稿件源码</a> · <a href="#build">构建说明</a></td>
+</tr>
+<tr>
+<td data-name="你现在想做什么">准备投稿和返修</td>
+<td data-name="从这里开始"><a href="#check">检查清单</a> · <a href="#letter">投稿信</a> · <a href="#reply">逐条回复信</a></td>
+</tr>
+</tbody></table></div>
+<h2>这份案例如何复核</h2>
+<p><a href="data/recent_papers.json">候选和筛选理由</a>覆盖 2022-01-01 至 2026-12-09 首次在线的记录。2026-12-30 重新请求 Crossref 与 OpenAlex，两个来源各返回 <!--jk:candidates-->109<!--/jk--> 个唯一 DOI，集合一致。对共同记录的题名做字符规范化并忽略大小写、标点和空格后，全部相符。按原筛选记录排除 <!--jk:excluded-->9<!--/jk--> 篇，保留 <!--jk:included-->100<!--/jk--> 篇。<a href="data/recent_papers_summary.csv">汇总 CSV</a>只含纳入集。年度、主主题与长度按篇统计，不代表全刊历史分布。</p>
+<p><a href="data/measurements.json">语言和图表记录</a>来自 2026-12-09 的两个开放样本。V1 复算了每篇记录的汇总值，没有再抓取全部原始全文或重新分词。原文版本、清洗规则和取样会影响数值。若需要发表统计研究，应回到原文复核。</p>
+<p>从发行包根目录执行 <code>python3 skills/journal-kit/scripts/journal.py check examples/jfsr --kit</code>。检查会比对衍生表、带标记的数字与文件清单，不能代替逐篇审读。</p>
+</section>
+<section id="scope"><div class="label">JFSR　/　选题与代表论文</div><h1>JFSR 的研究问题怎么写</h1>
+<h2>先看金融服务发生了什么变化</h2>
+<p><a href="https://link.springer.com/journal/10693/aims-and-scope">官方范围</a>覆盖金融服务的需求、供给、定价和监管，既包括实证研究也包括理论研究。印刷 ISSN 为 0920-8550，电子 ISSN 为 1573-0735。<a href="https://link.springer.com/journal/10693">期刊主页</a>在核对时列出 Managing Editor Haluk Unal。这些信息不能决定某位审稿人会怎样评价论文。</p>
+<p><strong>示范选题</strong>　银行存款成本上升时，小企业贷款增速是否下降？贷款减少可能由供给收紧引起，也可能因企业需求减弱。银行季度面板能先回答相关性问题。如果要识别信用供给变化，应解释有没有条件比较同一家企业在不同银行、同一时期的借款变化。这样做还要交代单一银行借款人被排除后，结论可推广到谁。</p>
+<p><strong>样本观察</strong>　<a href="#numbers">统计表</a>可用于查找相邻议题。论文只按一个主主题计数，交叉领域会被低估。样本看不到被拒稿件，也无法估计某种写法能提升多少录用率。</p>
+<h2>十篇同刊论文怎么用</h2>
+<p>按研究问题选取，年份按首次在线日。第三列是阅读问题，不能视作原论文的研究结论。请沿 DOI 回到原文，核查作者的设计和结论后再引用。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>在线年份</th>
+<th>论文议题与原文</th>
+<th>阅读时可记录什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-name="在线年份">2024</td>
+<td data-name="论文议题与原文"><a href="https://doi.org/10.1007/s10693-024-00423-z">零售存款与批发融资</a></td>
+<td data-name="阅读时可记录什么">负债结构怎样定义？它与资金价格分别解决什么问题？</td>
+</tr>
+<tr>
+<td data-name="在线年份">2024</td>
+<td data-name="论文议题与原文"><a href="https://doi.org/10.1007/s10693-024-00430-0">银行市场价值与贷款供给</a></td>
+<td data-name="阅读时可记录什么">哪个比较有助于区分供给和需求？</td>
+</tr>
+<tr>
+<td data-name="在线年份">2024</td>
+<td data-name="论文议题与原文"><a href="https://doi.org/10.1007/s10693-024-00434-w">借款担保与银行利差</a></td>
+<td data-name="阅读时可记录什么">未观测风险如何进入定价问题？</td>
+</tr>
+<tr>
+<td data-name="在线年份">2024</td>
+<td data-name="论文议题与原文"><a href="https://doi.org/10.1007/s10693-024-00431-z">存款保险与流动性创造</a></td>
+<td data-name="阅读时可记录什么">制度生效日、受影响银行与对照组怎样界定？</td>
+</tr>
+<tr>
+<td data-name="在线年份">2024</td>
+<td data-name="论文议题与原文"><a href="https://doi.org/10.1007/s10693-024-00439-5">软信息与商业贷款</a></td>
+<td data-name="阅读时可记录什么">机构背景决定了哪些外推边界？</td>
+</tr>
+<tr>
+<td data-name="在线年份">2025</td>
+<td data-name="论文议题与原文"><a href="https://doi.org/10.1007/s10693-024-00442-w">银行商业模式与金融科技并购</a></td>
+<td data-name="阅读时可记录什么">技术投入如何对应具体经营决策？</td>
+</tr>
+<tr>
+<td data-name="在线年份">2025</td>
+<td data-name="论文议题与原文"><a href="https://doi.org/10.1007/s10693-025-00445-1">澳大利亚银行内部资本目标</a></td>
+<td data-name="阅读时可记录什么">内部目标与监管约束如何分别度量？</td>
+</tr>
+<tr>
+<td data-name="在线年份">2025</td>
+<td data-name="论文议题与原文"><a href="https://doi.org/10.1007/s10693-025-00453-1">证券化市场中的评级选择</a></td>
+<td data-name="阅读时可记录什么">规则变化怎样影响不同参与方的激励？</td>
+</tr>
+<tr>
+<td data-name="在线年份">2025</td>
+<td data-name="论文议题与原文"><a href="https://doi.org/10.1007/s10693-025-00456-y">小额金融中的附加服务</a></td>
+<td data-name="阅读时可记录什么">估计对象是什么？方法选择如何服务研究问题？</td>
+</tr>
+<tr>
+<td data-name="在线年份">2026</td>
+<td data-name="论文议题与原文"><a href="https://doi.org/10.1007/s10693-026-00478-0">数字银行与中小企业信贷约束</a></td>
+<td data-name="阅读时可记录什么">哪类企业的信用信息最难观察？</td>
+</tr>
+</tbody></table></div>
+<h2>自检时给每项标出证据位置</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>维度</th>
+<th>先检查</th>
+<th>缺证据时的处理</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-name="维度">选题</td>
+<td data-name="先检查">引言能否点出具体金融服务与决策者？</td>
+<td data-name="缺证据时的处理">先写研究对象和决策，再介绍方法。</td>
+</tr>
+<tr>
+<td data-name="维度">增量贡献</td>
+<td data-name="先检查">最接近的两篇文章已回答到哪里？</td>
+<td data-name="缺证据时的处理">列出问题、证据、结论的差别，避免宣称首创。</td>
+</tr>
+<tr>
+<td data-name="维度">机制</td>
+<td data-name="先检查">供给和需求渠道有何可区分的预测？</td>
+<td data-name="缺证据时的处理">增加竞争解释或收窄主张。</td>
+</tr>
+<tr>
+<td data-name="维度">数据</td>
+<td data-name="先检查">筛选、缺失和合并分别损失了多少样本？</td>
+<td data-name="缺证据时的处理">提供样本流转表和变量单位。</td>
+</tr>
+<tr>
+<td data-name="维度">识别</td>
+<td data-name="先检查">用什么变化识别系数？</td>
+<td data-name="缺证据时的处理">交代内生性和必要假设，必要时仅报告相关性。</td>
+</tr>
+<tr>
+<td data-name="维度">稳健性</td>
+<td data-name="先检查">哪个检验真正针对核心威胁？</td>
+<td data-name="缺证据时的处理">报告方向、量级及不利结果。</td>
+</tr>
+<tr>
+<td data-name="维度">外推</td>
+<td data-name="先检查">多银行借款人能否代表单一银行借款人？</td>
+<td data-name="缺证据时的处理">比较可观察特征，说明无法检验的差异。</td>
+</tr>
+<tr>
+<td data-name="维度">合规</td>
+<td data-name="先检查">稿型、图件、声明与审稿文件是否有现行依据？</td>
+<td data-name="缺证据时的处理">参见<a href="#rules">证据表</a>与<a href="#check">检查清单</a>。</td>
+</tr>
+</tbody></table></div>
+<p>这些问题是内部写作建议。期刊没有提供这份评分表。</p>
+</section>
+<section id="numbers"><div class="label">JFSR　/　逐篇统计</div><h1>JFSR · 样本统计</h1>
+<p>ISSN 0920-8550 · 首次在线日期 2022-01-01 至 2026-12-09。</p>
+<p>下表由逐篇记录计算。各项 N 仅含可计算的观测，空值不作零处理。</p>
+<p>候选 109 篇，排除 9 篇，纳入 <strong>100 篇</strong>。</p>
+<h2>年度分布</h2>
+<p>2022 年 22 篇 · 2023 年 25 篇 · 2024 年 16 篇 · 2025 年 20 篇 · 2026 年 17 篇</p>
+<h2>研究主题</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>每篇仅计一个主主题</th>
+<th align="right">篇数</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-name="每篇仅计一个主主题">信贷、关系银行与金融包容</td>
+<td data-name="篇数" align="right">29</td>
+</tr>
+<tr>
+<td data-name="每篇仅计一个主主题">银行监管、资本与流动性</td>
+<td data-name="篇数" align="right">22</td>
+</tr>
+<tr>
+<td data-name="每篇仅计一个主主题">金融科技、支付与数据</td>
+<td data-name="篇数" align="right">14</td>
+</tr>
+<tr>
+<td data-name="每篇仅计一个主主题">系统性风险、危机与挤兑</td>
+<td data-name="篇数" align="right">10</td>
+</tr>
+<tr>
+<td data-name="每篇仅计一个主主题">非银中介、证券化与市场</td>
+<td data-name="篇数" align="right">9</td>
+</tr>
+<tr>
+<td data-name="每篇仅计一个主主题">银行治理、激励与组织</td>
+<td data-name="篇数" align="right">8</td>
+</tr>
+<tr>
+<td data-name="每篇仅计一个主主题">资产管理、养老金与私募</td>
+<td data-name="篇数" align="right">3</td>
+</tr>
+<tr>
+<td data-name="每篇仅计一个主主题">ESG、环境与气候风险</td>
+<td data-name="篇数" align="right">3</td>
+</tr>
+<tr>
+<td data-name="每篇仅计一个主主题">保险</td>
+<td data-name="篇数" align="right">2</td>
+</tr>
+</tbody></table></div>
+<h2>每篇论文的指标</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>指标</th>
+<th align="right">N</th>
+<th align="right">合计</th>
+<th align="right">均值</th>
+<th align="right">中位数</th>
+<th align="right">最少</th>
+<th align="right">最多</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-name="指标">作者人数</td>
+<td data-name="N" align="right">100</td>
+<td data-name="合计" align="right">289</td>
+<td data-name="均值" align="right">2.89</td>
+<td data-name="中位数" align="right">3.0</td>
+<td data-name="最少" align="right">1</td>
+<td data-name="最多" align="right">6</td>
+</tr>
+<tr>
+<td data-name="指标">参考文献条数</td>
+<td data-name="N" align="right">100</td>
+<td data-name="合计" align="right">5,287</td>
+<td data-name="均值" align="right">52.87</td>
+<td data-name="中位数" align="right">53.0</td>
+<td data-name="最少" align="right">11</td>
+<td data-name="最多" align="right">140</td>
+</tr>
+<tr>
+<td data-name="指标">页数</td>
+<td data-name="N" align="right">83</td>
+<td data-name="合计" align="right">2,692</td>
+<td data-name="均值" align="right">32.43</td>
+<td data-name="中位数" align="right">32</td>
+<td data-name="最少" align="right">12</td>
+<td data-name="最多" align="right">58</td>
+</tr>
+<tr>
+<td data-name="指标">正文词数</td>
+<td data-name="N" align="right">12</td>
+<td data-name="合计" align="right">109,955</td>
+<td data-name="均值" align="right">9,162.92</td>
+<td data-name="中位数" align="right">9,524.5</td>
+<td data-name="最少" align="right">5,205</td>
+<td data-name="最多" align="right">11,419</td>
+</tr>
+<tr>
+<td data-name="指标">正文表</td>
+<td data-name="N" align="right">12</td>
+<td data-name="合计" align="right">105</td>
+<td data-name="均值" align="right">8.75</td>
+<td data-name="中位数" align="right">9.0</td>
+<td data-name="最少" align="right">3</td>
+<td data-name="最多" align="right">15</td>
+</tr>
+<tr>
+<td data-name="指标">正文图</td>
+<td data-name="N" align="right">12</td>
+<td data-name="合计" align="right">16</td>
+<td data-name="均值" align="right">1.33</td>
+<td data-name="中位数" align="right">1.0</td>
+<td data-name="最少" align="right">0</td>
+<td data-name="最多" align="right">4</td>
+</tr>
+<tr>
+<td data-name="指标">附录表</td>
+<td data-name="N" align="right">12</td>
+<td data-name="合计" align="right">21</td>
+<td data-name="均值" align="right">1.75</td>
+<td data-name="中位数" align="right">1.0</td>
+<td data-name="最少" align="right">0</td>
+<td data-name="最多" align="right">8</td>
+</tr>
+<tr>
+<td data-name="指标">附录图</td>
+<td data-name="N" align="right">12</td>
+<td data-name="合计" align="right">8</td>
+<td data-name="均值" align="right">0.67</td>
+<td data-name="中位数" align="right">0.0</td>
+<td data-name="最少" align="right">0</td>
+<td data-name="最多" align="right">4</td>
+</tr>
+</tbody></table></div>
+<h2>样本边界</h2>
+<ul>
+<li>语言 · 正文样本描述。2025–2026 年开放全文便利样本。沿用 2026-12-09 的正文词数记录，仅复算逐篇合计和分布，未对原文重新分词。</li>
+<li>图表 · 原抽样在 2024–2026 各取 4 篇实证开放论文。编号计数，多面板合计一项，刊内附录单列，不含线上补充材料。</li>
+</ul>
+<h2>数据来源</h2>
+<ul>
+<li><a href="https://api.crossref.org/journals/0920-8550/works?filter=from-online-pub-date:2022-01-01,until-online-pub-date:2026-12-09,type:journal-article&rows=200&select=DOI,title,ISSN,published-online,author,references-count,page">Crossref</a> · 2026-12-30</li>
+<li><a href="https://api.openalex.org/works?filter=primary_location.source.issn:0920-8550,from_publication_date:2022-01-01,to_publication_date:2026-12-09&per_page=200&select=doi,title,publication_date">OpenAlex · DOI 对照</a> · 2026-12-30</li>
+<li><a href="https://link.springer.com/journal/10693/volumes-and-issues">Springer · 卷期与文章类别</a> · 2026-12-09</li>
+</ul>
+</section>
+<section id="writing"><div class="label">JFSR　/　摘要与写法</div><h1>给金融实证论文写一段有边界的摘要</h1>
+<h2>样本能说明什么</h2>
+<p><a href="data/measurements.json">语言记录</a>列出 <!--jk:body_words.n-->12<!--/jk--> 篇开放论文，每篇都有原文入口和词数。正文合计 <!--jk:body_words.sum-->109,955<!--/jk--> 词，中位数 <!--jk:body_words.median-->9,524.5<!--/jk--> 词。篇幅分布用于安排初稿工作量，不能替代现行字数上限。样本是便利抽样，正文词数与全文词数也不能混用。</p>
+<h2>从一句空泛判断到可核查的问题</h2>
+<p><strong>初稿</strong>　“Our innovative method proves that higher funding costs reduce lending.”</p>
+<p><strong>只有银行季度面板时</strong>　“We examine whether increases in banks’ deposit costs are associated with slower growth in small business lending.”</p>
+<p><strong>如果另有企业与银行配对数据</strong>　“We compare credit extended by different lenders to the same firm in the same quarter.” 只有确实实施了这一比较，才能写进已完成的研究。它仍无法排除随时间变化的银企关系冲击。</p>
+<h2>摘要可以先写成下面五句话</h2>
+<ol>
+<li><strong>研究问题</strong>　When banks pay more for deposits, which small businesses face tighter credit?</li>
+<li><strong>数据边界</strong>　We study [population] in [market] over [period], using [unit of observation].</li>
+<li><strong>关键比较</strong>　We compare [affected observations] with [comparison group], holding [conditions] fixed.</li>
+<li><strong>量级与不确定性</strong>　A [unit] change in [exposure] is associated with a [quantity and unit] change in [outcome] (95% confidence interval [lower, upper]).</li>
+<li><strong>外推限制</strong>　Because the comparison requires multiple lenders, the estimates may not extend to firms with a single banking relationship.</li>
+</ol>
+<p>第四句的系数、区间和单位都应回到结果表核对。没有估计值时，用研究设计说明代替结果句。<a href="latex/build/manuscript.pdf">示范稿</a>展示的是这个情形。</p>
+<h2>三个常见的改稿位置</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>位置</th>
+<th>容易写成</th>
+<th>可替换的表达</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-name="位置">引言</td>
+<td data-name="容易写成">We fill a major gap.</td>
+<td data-name="可替换的表达">Prior work measures [X]. We ask whether [Y] changes when [Z].</td>
+</tr>
+<tr>
+<td data-name="位置">结果</td>
+<td data-name="容易写成">The effect is highly significant.</td>
+<td data-name="可替换的表达">Column [x] reports [estimate] in [units], relative to a baseline of [value].</td>
+</tr>
+<tr>
+<td data-name="位置">讨论</td>
+<td data-name="容易写成">Regulators should adopt the policy.</td>
+<td data-name="可替换的表达">The evidence bears on [decision], but the data do not capture [cost or excluded population].</td>
+</tr>
+</tbody></table></div>
+<p>以上句型均为教学示范。选择语言应当服从证据强度，不能把句型频率当成审稿标准。</p>
+</section>
+<section id="figures"><div class="label">JFSR　/　图表与量级</div><h1>哪些证据放在表里，哪些画成图</h1>
+<p><a href="data/measurements.json">逐篇记录</a>中，<!--jk:tables.n-->12<!--/jk--> 篇论文的正文共有 <!--jk:tables.sum-->105<!--/jk--> 张编号表和 <!--jk:figures.sum-->16<!--/jk--> 幅编号图，附录另有 <!--jk:appendix_tables.sum-->21<!--/jk--> 张表和 <!--jk:appendix_figures.sum-->8<!--/jk--> 幅图。样本按年份各取四篇开放实证论文。同一编号中的多个面板只计一次。这个密度不能当作数量要求。</p>
+<h2>以银行存款成本为例</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>待回答的问题</th>
+<th>合适的呈现</th>
+<th>必须能从图表本身读出的信息</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-name="待回答的问题">哪些银行进入估计样本？</td>
+<td data-name="合适的呈现">描述统计表</td>
+<td data-name="必须能从图表本身读出的信息">每列单位、有效观测数、筛选口径、分位数和时间窗。</td>
+</tr>
+<tr>
+<td data-name="待回答的问题">加入固定效应后，系数变化多少？</td>
+<td data-name="合适的呈现">分列回归表</td>
+<td data-name="必须能从图表本身读出的信息">因变量、控制项、标准误处理、固定效应、样本量，及各列是否同一批样本。</td>
+</tr>
+<tr>
+<td data-name="待回答的问题">变化是否早于事件发生？</td>
+<td data-name="合适的呈现">事件时间图</td>
+<td data-name="必须能从图表本身读出的信息">参照期、零线、置信区间、时间粒度及两端是否合并。</td>
+</tr>
+<tr>
+<td data-name="待回答的问题">结果依赖哪项选择？</td>
+<td data-name="合适的呈现">稳健性或附录表</td>
+<td data-name="必须能从图表本身读出的信息">每列只解释变更的环节。样本变动单列说明。</td>
+</tr>
+</tbody></table></div>
+<p><a href="latex/tables_snippet.tex">可编辑表格</a>用负系数示范如何读单位。若自变量和因变量都以百分点计，虚构的 −0.08 表示自变量增加 1 个百分点时，对应的增速低 0.08 个百分点，即 8 个基点。这不等于信贷余额下降 8%。</p>
+<h2>图形示例</h2>
+<p>已有事件研究估计结果时，可将实际时间、点估计、置信区间边界传入下方函数。先核对排序、参照期和置信水平。示例不生成研究数据。</p>
+<pre><code class="language-python">def event_plot(periods, estimates, lower, upper, ax):
+    series = list(zip(periods, estimates, lower, upper))
+    if not series or not len(series) == len(periods) == len(estimates) == len(lower) == len(upper):
+        raise ValueError(&quot;Expected four aligned, nonempty series&quot;)
+    if not all(low &lt;= y &lt;= high for _, y, low, high in series):
+        raise ValueError(&quot;Check interval bounds&quot;)
+    ax.axhline(0, color=&quot;0.45&quot;, linewidth=0.8)
+    ax.axvline(-0.5, color=&quot;0.55&quot;, linestyle=&quot;--&quot;, linewidth=0.8)
+    ax.vlines(periods, lower, upper, color=&quot;0.25&quot;)
+    ax.scatter(periods, estimates, color=&quot;black&quot;, s=18)
+    ax.set(xlabel=&quot;Quarters relative to the event&quot;, ylabel=&quot;Loan growth (percentage points)&quot;)
+    return ax
+</code></pre>
+<p>竖线假设事件从第 0 季度开始。输出后按最终栏宽检查标记、图例和线条，另看黑白版本。<a href="#rules">当前图像规格待核实</a>。</p>
+</section>
+<section id="rules"><div class="label">JFSR　/　证据与待核事项</div><h1>证据与待核事项</h1>
+<p>按记录的核对日期使用。正式提交前请再次查看原网页。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>类别</th>
+<th>事项</th>
+<th>依据或下一步</th>
+<th>核对日期</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-name="类别">官方规定或说明</td>
+<td data-name="事项">期刊身份与投稿入口</td>
+<td data-name="依据或下一步">Journal of Financial Services Research，印刷 ISSN 0920-8550，电子 ISSN 1573-0735。主页列出 Managing Editor 为 Haluk Unal，并有投稿入口。 · <a href="https://link.springer.com/journal/10693">来源</a></td>
+<td data-name="核对日期">2026-12-30</td>
+</tr>
+<tr>
+<td data-name="类别">官方规定或说明</td>
+<td data-name="事项">研究范围</td>
+<td data-name="依据或下一步">刊物接收讨论金融服务供需、定价与监管的实证和理论研究，覆盖银行、保险、资本市场及相关技术。 · <a href="https://link.springer.com/journal/10693/aims-and-scope">来源</a></td>
+<td data-name="核对日期">2026-12-30</td>
+</tr>
+<tr>
+<td data-name="类别">样本观察</td>
+<td data-name="事项">可从银行资金结构问题切入</td>
+<td data-name="依据或下一步">Zheng 与 Peabody 的同刊论文研究零售存款与批发融资。仅作为相邻议题的实例，不能推断接受率。 · <a href="https://doi.org/10.1007/s10693-024-00423-z">来源</a></td>
+<td data-name="核对日期">2026-12-30</td>
+</tr>
+<tr>
+<td data-name="类别">作者建议</td>
+<td data-name="事项">先交代融资成本变化影响哪类金融服务</td>
+<td data-name="依据或下一步">从研究范围推导出的写作建议。若无法区分贷款需求与信用供给，请收窄结论。 · <a href="https://link.springer.com/journal/10693/aims-and-scope">来源</a></td>
+<td data-name="核对日期">2026-12-30</td>
+</tr>
+<tr>
+<td data-name="类别">待核实</td>
+<td data-name="事项">主稿是否匿名、标题页如何上传、声明放在哪个文件</td>
+<td data-name="依据或下一步">查阅时公开投稿指南未展示具体要求。示例采用分离作者页的保守做法。 · 从期刊主页进入投稿系统，核对稿型和每个上传栏的可见范围，必要时联系编辑部。 · <a href="https://link.springer.com/journal/10693/submission-guidelines">来源</a></td>
+<td data-name="核对日期">2026-12-30</td>
+</tr>
+<tr>
+<td data-name="类别">待核实</td>
+<td data-name="事项">字数、关键词、引文样式、AI 披露与图像规格</td>
+<td data-name="依据或下一步">本次无法从公开指南确认这些要求。示范 PDF 的版式仅供试写。 · 按投稿阶段索取或下载现行作者指南，记录日期，再修订正文和文件。 · <a href="https://link.springer.com/journal/10693/submission-guidelines">来源</a></td>
+<td data-name="核对日期">2026-12-30</td>
+</tr>
+<tr>
+<td data-name="类别">待核实</td>
+<td data-name="事项">初投稿费用和实际支付金额</td>
+<td data-name="依据或下一步">公开出版模式不能确定初投是否收费，费用也可能随稿型或机构协议变化。 · 在最终确认前查看系统金额及编辑部书面说明，另核对可选开放获取费用。 · <a href="https://link.springer.com/journal/10693">来源</a></td>
+<td data-name="核对日期">2026-12-30</td>
+</tr>
+<tr>
+<td data-name="类别">待核实</td>
+<td data-name="事项">实时收录状态与本单位认定</td>
+<td data-name="依据或下一步">示例未使用订阅数据库或学校内部目录。 · 用双 ISSN 核查数据库与单位当期政策，记录版次和适用年份。 · <a href="https://mjl.clarivate.com/home">来源</a></td>
+<td data-name="核对日期">2026-12-30</td>
+</tr>
+</tbody></table></div>
+</section>
+<section id="check"><div class="label">JFSR　/　投稿检查单</div><h1>初投与返修检查单</h1><small>此处可临时勾选，刷新后重置。需要保留记录时，请另存 <a href="SUBMISSION_CHECKLIST.md">检查单原件</a>。</small>
+<p>把完成的项目打勾，并在旁边记录确认日期与证据文件。本页是内部检查单。</p>
+<h2>在截止日前确认</h2>
+<ul>
+<li><label><input  type="checkbox"> <a href="https://link.springer.com/journal/10693">期刊主页</a>的刊名和 ISSN 与拟投期刊相同。已选对栏目、文章类型和初投或返修阶段。</label></li>
+<li><label><input  type="checkbox"> 复查<a href="#rules">证据表</a>中的待核项，尤其是匿名方式、摘要与关键词、附图规格、AI 披露、费用。记录系统或编辑部给出的现行依据。</label></li>
+<li><label><input  type="checkbox"> 作者顺序、通讯作者、署名同意、原创与并投情况已由全体作者确认。利益冲突、资金、伦理、数据和代码可得性按实际情况填写。</label></li>
+</ul>
+<h2>生成供审阅的文件</h2>
+<ul>
+<li><label><input  type="checkbox"> 清除虚构题名、示范段落、教学数字、占位符、无关引文与测试邮箱。每条引用对应正文，DOI 与题名、作者、年份一致。</label></li>
+<li><label><input  type="checkbox"> 按输出表重算摘要、主表和结论中的单位、区间和经济量级。不同样本量的原因已解释。</label></li>
+<li><label><input  type="checkbox"> 按需准备<a href="#letter">投稿信</a>、独立作者页、补充文件和可编辑源文件。若需匿名，检查源码、批注、作者字段、附件名、自引语气、代码库网址和图片元数据。</label></li>
+<li><label><input  type="checkbox"> 在空目录重编主稿，逐页核对页脚、引用、公式、图表、黑白可读性和缺字。核对<a href="#build">构建说明</a>。</label></li>
+</ul>
+<h2>系统内最后一步</h2>
+<ul>
+<li><label><input  type="checkbox"> 从期刊主页进入投稿系统，逐栏核实内容和可见性，审阅系统自动合成的 PDF。费用或授权不清时先向编辑部确认。</label></li>
+<li><label><input  type="checkbox"> 通讯作者决定是否提交，并保存系统回执与最终文件版本。</label></li>
+<li><label><input  type="checkbox"> 返修时逐条对照决定信，准备<a href="#reply">逐点回复</a>，复核修改后的页码、编号和表格，按要求区分清稿和带标记版本。</label></li>
+</ul>
+</section>
+<section id="letter"><div class="label">JFSR　/　投稿信</div><h1>Cover letter · Journal of Financial Services Research</h1>
+<p>仅在编辑部指定位置使用。替换方括号内容，删除不适用的行。涉及同意、伦理、并投或利益冲突的陈述要先经作者核实。</p>
+<p>[Date]</p>
+<p>Dear Editors,</p>
+<p>Please consider our manuscript, “[Title],” for publication as a [confirmed article type] in the <em>Journal of Financial Services Research</em>.</p>
+<p>We study [financial service and decision] in [institutional setting]. Prior work on [closest study and citation] establishes [supported fact]. An open question is whether [specific unresolved issue]. We address this question using [data, unit of observation and comparison].</p>
+<p>We find [estimate, units and uncertainty]. The evidence is informative about [decision or mechanism], although [main limitation] restricts its application to [population or setting]. We believe this question will interest readers working on [specific area within the journal’s scope].</p>
+<p>[Add only the declarations that the journal requests and all authors have confirmed. State any restrictions on sharing data or code accurately.]</p>
+<p>Thank you for considering our manuscript.</p>
+<p>Sincerely,<br>[Corresponding author]<br>[Institution and contact details]</p>
+</section>
+<section id="reply"><div class="label">JFSR　/　逐条回复信</div><h1>Response to the Editor and Referees</h1>
+<p>在副本中逐条填写。先确认匿名要求，删除说明语和未用分支。引用位置以返修后的文件为准。未完成的检验不能写成已完成。</p>
+<p><strong>Manuscript</strong>　[ID and title]<br><strong>Revision</strong>　[Date or version]</p>
+<p>Dear Editor and Referees,</p>
+<p>Thank you for the detailed comments. We have revised [main changes] and narrowed [claim, where applicable]. Page and table references below refer to the revised manuscript.</p>
+<h2>Editor · Comment 1</h2>
+<blockquote>
+<p>[Insert the editor’s comment.]</p>
+</blockquote>
+<p><strong>Response</strong>　[Answer the concern directly.]<br><strong>Change</strong>　[State exactly what changed and why.]<br><strong>Location</strong>　[Section, page, paragraph and table or figure.]</p>
+<h2>Referee 1 · Comment 1</h2>
+<blockquote>
+<p>[Insert the referee’s comment.]</p>
+</blockquote>
+<p><strong>If the requested analysis is feasible</strong><br>To assess whether [alternative explanation] accounts for the result, we [specific test]. The estimate changes from [old value and units] to [new value and units]. We interpret this as [qualified interpretation], subject to [remaining limitation]. See [location].</p>
+<p><strong>If the requested comparison cannot be identified</strong><br>Our data do not contain [missing field], so we cannot separate [mechanism A] from [mechanism B] using that comparison. We have [actual change or alternative check] and revised the claim in [location] to reflect this limitation.</p>
+<p>[Repeat for every comment. Retain one appropriate branch or write a direct response.]</p>
+</section>
+<section id="build"><div class="label">JFSR　/　编译指南</div><h1>JFSR 英文示范工程</h1>
+<p>Xingxing Zhou · 课题组教学示例。研究设计和表中数字均为虚构占位，未收集数据、未估计模型，不能作为研究结果引用。投稿前须替换示范内容，并按现行期刊指南核实排版与声明要求。</p>
+<h2>默认编译</h2>
+<p>在工程副本中使用 TeX Live 或同类发行版。所需工具和常用宏包包括 <code>pdflatex</code>、<code>bibtex</code>、<code>natbib</code>、<code>geometry</code>、<code>hyperref</code>、<code>lmodern</code>、<code>booktabs</code>、<code>amsmath</code>、<code>xurl</code>。在本目录运行以下命令。</p>
+<pre><code class="language-sh">make
+</code></pre>
+<p>输出为 <code>build/manuscript.pdf</code> 和 <code>build/title_page.pdf</code>。构建中间文件放临时目录。<code>make clean</code> 删除这两个构建结果和手动编译产生的常见中间文件。也可以逐条执行以下命令。</p>
+<pre><code class="language-sh">pdflatex manuscript.tex
+bibtex manuscript
+pdflatex manuscript.tex
+pdflatex manuscript.tex
+pdflatex title_page.tex
+</code></pre>
+<h2>可选出版社类文件模式</h2>
+<p>从 <a href="https://www.springernature.com/la/authors/campaigns/latex-author-support">Springer Nature 作者支持页</a> 获取期刊适用版本。将 <code>sn-jnl.cls</code> 和 <code>sn-basic.bst</code> 放在本目录，把 <code>manuscript.tex</code> 顶部的 <code>\publisherfalse</code> 改为 <code>\publishertrue</code>，然后使用上述相同命令或 <code>make</code>。切换后清除手动编译的旧中间文件再构建。正文和参考文献共用。<code>title_page.tex</code> 独立使用 <code>article</code>。本包不分发上述第三方文件，兼容性取决于所取得版本及其依赖。该模式不代表出版社认可或当前投稿格式。切回默认模式则改回 <code>\publisherfalse</code>。<code>make</code> 每次都会重建并覆盖两个 PDF。</p>
+<p>V1 测试用的是已存档的 Springer Nature 模板 v3.1（2024-12）中的文件。此处仅记录测试版本，不随包再分发。若新版本的校验值不同，请重新编译和目检。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>文件</th>
+<th>本次测试所用的 SHA-256</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-name="文件">sn-jnl.cls</td>
+<td data-name="本次测试所用的 SHA-256">36d0c3273a59d48dc6a9c7b080dfa1ec50dc10229d8751568d1f2e490ffa5ecc</td>
+</tr>
+<tr>
+<td data-name="文件">sn-basic.bst</td>
+<td data-name="本次测试所用的 SHA-256">4b368414cc5593169907933b417aacfdb0ce905866a39bdf55d21aad65e9d46c</td>
+</tr>
+</tbody></table></div>
+<h2>文件与匿名检查</h2>
+<p><code>manuscript.tex</code> 为匿名示范正文，<code>tables_snippet.tex</code> 由正文引用，<code>references.bib</code> 含两条真实参考文献，<code>title_page.tex</code> 仅含虚构作者与机构占位。<code>build/</code> 是默认模式的预览。匿名正文源文件的最小打包清单是 <code>manuscript.tex</code>、<code>tables_snippet.tex</code>、<code>references.bib</code>，以及投稿系统明确要求时的相关编译文件。出版社模式还需按其许可及系统要求处理类文件和样式文件。作者信息页单独处理，不要混入匿名包。提交前检查正文、引用、图表、补充材料和 PDF 元数据，清除真实身份和自引线索，并检查系统的实际要求。默认预览中无真实作者信息。这不保证替换内容后仍匿名。</p>
+</section><a class="back" href="#start">回到顶部 ↑</a></main></div></body></html>

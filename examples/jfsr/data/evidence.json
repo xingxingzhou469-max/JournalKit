@@ -1,0 +1,62 @@
+[
+  {
+    "type": "official",
+    "claim": "期刊身份与投稿入口",
+    "detail": "Journal of Financial Services Research，印刷 ISSN 0920-8550，电子 ISSN 1573-0735。主页列出 Managing Editor 为 Haluk Unal，并有投稿入口。",
+    "url": "https://link.springer.com/journal/10693",
+    "checked": "2026-12-30"
+  },
+  {
+    "type": "official",
+    "claim": "研究范围",
+    "detail": "刊物接收讨论金融服务供需、定价与监管的实证和理论研究，覆盖银行、保险、资本市场及相关技术。",
+    "url": "https://link.springer.com/journal/10693/aims-and-scope",
+    "checked": "2026-12-30"
+  },
+  {
+    "type": "sample",
+    "claim": "可从银行资金结构问题切入",
+    "detail": "Zheng 与 Peabody 的同刊论文研究零售存款与批发融资。仅作为相邻议题的实例，不能推断接受率。",
+    "url": "https://doi.org/10.1007/s10693-024-00423-z",
+    "checked": "2026-12-30"
+  },
+  {
+    "type": "inference",
+    "claim": "先交代融资成本变化影响哪类金融服务",
+    "detail": "从研究范围推导出的写作建议。若无法区分贷款需求与信用供给，请收窄结论。",
+    "url": "https://link.springer.com/journal/10693/aims-and-scope",
+    "checked": "2026-12-30"
+  },
+  {
+    "type": "pending",
+    "claim": "主稿是否匿名、标题页如何上传、声明放在哪个文件",
+    "detail": "查阅时公开投稿指南未展示具体要求。示例采用分离作者页的保守做法。",
+    "action": "从期刊主页进入投稿系统，核对稿型和每个上传栏的可见范围，必要时联系编辑部。",
+    "url": "https://link.springer.com/journal/10693/submission-guidelines",
+    "checked": "2026-12-30"
+  },
+  {
+    "type": "pending",
+    "claim": "字数、关键词、引文样式、AI 披露与图像规格",
+    "detail": "本次无法从公开指南确认这些要求。示范 PDF 的版式仅供试写。",
+    "action": "按投稿阶段索取或下载现行作者指南，记录日期，再修订正文和文件。",
+    "url": "https://link.springer.com/journal/10693/submission-guidelines",
+    "checked": "2026-12-30"
+  },
+  {
+    "type": "pending",
+    "claim": "初投稿费用和实际支付金额",
+    "detail": "公开出版模式不能确定初投是否收费，费用也可能随稿型或机构协议变化。",
+    "action": "在最终确认前查看系统金额及编辑部书面说明，另核对可选开放获取费用。",
+    "url": "https://link.springer.com/journal/10693",
+    "checked": "2026-12-30"
+  },
+  {
+    "type": "pending",
+    "claim": "实时收录状态与本单位认定",
+    "detail": "示例未使用订阅数据库或学校内部目录。",
+    "action": "用双 ISSN 核查数据库与单位当期政策，记录版次和适用年份。",
+    "url": "https://mjl.clarivate.com/home",
+    "checked": "2026-12-30"
+  }
+]
